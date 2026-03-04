@@ -1,51 +1,38 @@
-{{-- ESTADO --}}
-<br>
-<div class="container">
-    <div class="columns is-mobile">
-        <div class="column is-6 is-offset-3">
-            <h3 class="title is-4 has-text-centered">Registro de Divisa</h3>
-            @if ($divisas->exists)
-                <form action="{{ route('divisas.update', ['divisas' => $divisas->id]) }}" method="POST">
-                {{ method_field('PUT') }}
-            @else
-                <form action="{{ route('divisas.store') }}" method="POST">
+<div class="container mx-auto px-4">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Registro de Divisa</h2>
+        <a class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded shadow" href="{{ route('divisas.index') }}">Regresar</a>
+    </div>
+
+    @php
+        $isEditing = $divisas && $divisas->exists;
+    @endphp
+
+    @if ($isEditing)
+        <form action="{{ route('divisas.update', ['divisas' => $divisas->id]) }}" method="POST">
+        @method('PUT')
+    @else
+        <form action="{{ route('divisas.index') }}" method="GET">
+    @endif
+        @csrf
+        <div class="bg-white rounded-lg shadow p-6 max-w-2xl mx-auto">
+            @if ($divisas)
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-1">Divisa:</label>
+                <span class="text-gray-900">{{ $divisas->nombre }}</span>
+            </div>
             @endif
-
-            {{ csrf_field() }}
-        </div>
-        <div class="column is-2">
-            <a class="button is-danger" href="{{ route('productos.index') }}">Regresar</a>
-        </div>
-    </div>
-
-     <div class="columns is-mobile">
-        <div class="column is-6 is-offset-3">
-            <div class="field">
-                <div class="control">
-                    <span class="is-size-7 has-text-weight-bold">Divisa:</span>
-                    <span class="input is-small">{{$divisas->nombre}}</span>
-                </div>
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-1">Tasa de Cambio:</label>
+                <input type="number" name="cambio" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" min="0" step="0.01" value="{{ $divisas && $divisas->exists ? $divisas->cambio : old('cambio') }}">
+            </div>
+            <div class="flex justify-end gap-2">
+                @if ($isEditing)
+                <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded shadow">Grabar (Actualizar Precios)</button>
+                @else
+                <button type="button" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded shadow" onclick="window.location.href='{{ route('productos.index') }}'">No hay Divisa configurada</button>
+                @endif
             </div>
         </div>
-    </div>
-
-    <div class="columns is-mobile">
-        <div class="column is-6 is-offset-3">
-            <div class="field">
-                <div class="control">
-                    <label for="cambio" class="is-size-7 has-text-weight-bold">Tasa de Cambio:</label>
-                    <input type="number" step="0.01" name="cambio" class="input is-small" value="{{ $divisas->exists ? $divisas->cambio : old('cambio') }}" />
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="columns is-mobile">
-        <div class="column is-6 is-offset-3">
-            <button type="submit" class="button is-success">Grabar (Actualizar Precios)</button>
-        </div>
-    </div>
-    <br>
     </form>
-</div>
 </div>

@@ -1,9 +1,9 @@
 {{-- LOTE --}}
 <div class="container">
 
-    <div class="columns is-mobile">
-        <div class="column is-7 is-offset-2">
-            <h4 class="title is-4 has-text-centered">
+    <div class="flex flex-wrap">
+        <div class="w-full md:w-7/12 md:col-start-3">
+            <h4 class="text-xl font-bold text-center">
                 @if ($modulo == "factura")
                     {{ 'Registro de Factura' }}
                     @else
@@ -14,17 +14,17 @@
 
             {{ csrf_field() }}
         </div>
-        <div class="column is-3">
-            <a class="button is-danger" href="{{ route('facturas.index', ['modulo' => $modulo]) }}">Regresar</a>
+        <div class="w-full md:w-1/4">
+            <a class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded" href="{{ route('facturas.index', ['modulo' => $modulo]) }}">Regresar</a>
         </div>
     </div>
 
 
-    <div class="columns is-mobile">
-        <div class="column is-3">
-            <div class="control">
+    <div class="flex flex-wrap">
+        <div class="w-full md:w-1/4">
+            <div class="mb-4">
                 <label for="terceros_id">Tercero: </label>
-                <select name="terceros_id" class="select">
+                <select name="terceros_id" class="w-full border border-gray-300 rounded px-3 py-2">
                     @foreach ($terceros as $t)
                         <option value="{{ $t->id }}">
                             {{ $t->nombre }} {{ $t->rif }}
@@ -33,9 +33,9 @@
                 </select>
             </div>
         </div>
-        <div class="column is-2">
-            <div class="control">
-                <button type="submit" class="button is-success is-outlined" >Buscar</button>
+        <div class="w-full md:w-1/6">
+            <div class="mb-4">
+                <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded border border-green-600" >Buscar</button>
             </div>
         </div>
     </div>

@@ -4,11 +4,7 @@
 
 @section('title', 'Reporte de Facturación')
 
-@section('stylesheets')
-    @parent
-@endsection
 
-@include('dralf.layouts._nav')
 
 @section('content')
 <div class="container">
@@ -75,6 +71,3 @@
 </div>
 @endsection
 
-@section('javascripts')
-    @parent
-@endsection

@@ -1,98 +1,57 @@
-{{-- PRODUCTO --}}
-
 @extends('dralf.layouts.base')
 
-@section('stylesheets')
-    @parent
-@endsection
-
-@include('dralf.layouts._nav')
+@section('title', 'Deposito')
 
 @section('content')
-    <br>
-    <div class="container">
-        <div class="columns is-mobile">
-            <div class="column is-6 is-offset-3">
-                <h3 class="title is-4 has-text-centered">Depositos</h3>
-            </div>
-            <div class="column is-3">
-                {{-- @can('depositos.create') --}}
-                <a class="button is-primary" href="{{ route('depositos.create') }}">Crear Deposito</a>
-                {{-- @endcan --}}
-            </div>
+    <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">Deposito</h2>
+            <a class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded shadow" href="{{ route('depositos.create') }}">Crear</a>
         </div>
-        <div class="columns is-mobile">
-            <div class="column is-10 is-offset-1">
-                @if ($depositos != NULL)
-                    <div class="table-container">
-                        <table class="table is-fullwidth">
-                            <thead>
-                                <th class="has-text-left">Deposito</th>
-                                <th class="has-text-left">Direccion</th>
-                                <th class="has-text-left">Teléfonos</th>
-                                <th class="has-text-left">Ciudad</th>
-                                <th class="has-text-centered">Permite Facturar</th>
-                                <th class="has-text-centered">Acciones</th>
-                            </thead>
-                            <tbody>
-                                @foreach ($depositos as $c)
-                                    <tr>
-                                        <td class="is-size-7 has-text-left">
-                                            {{ $c->nombre }}
-                                        </td>
-                                        <td class="is-size-7 has-text-left">
-                                            {{ $c->direccion }}
-                                        </td>
-                                        <td class="is-size-7 has-text-left">
-                                            {{ $c->telefono }}
-                                        </td>
-                                        <td class="is-size-7 has-text-left">
-                                            {{ $c->ciudades->nombre }}
-                                        </td>
-                                        <td class="is-size-7 has-text-centered">
-                                            @if ($c->factura == 1)
-                                                {{ 'SI' }}
-                                            @else
-                                                {{ 'NO' }}
-                                            @endif
-                                        </td>
-                                        <td>
-                                            @if (Auth::check())
-                                                <form action="{{ route('depositos.destroy', ['depositos' => $c->id]) }}" method='POST'>
-                                                    {{ csrf_field() }}
-                                                    {{ method_field('DELETE') }}
-                                                    <div class="buttons has-addons is-centered">
-                                                        {{-- @can('depositos.edit') --}}
-                                                        <a class="button is-link is-small is-outlined" href="{{ route('depositos.edit', ['depositos' => $c->id]) }}" title="Editar">Editar</a>
-                                                        {{-- @endcan --}}
-                                                        {{-- @can('depositos.destroy') --}}
-                                                        <button class="button is-danger is-small is-outlined confirmation" onclick="" title="Eliminar">Eliminar</button>
-                                                        {{-- @endcan --}}
-                                                    </div>
-                                                </form>
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="container">
-                        <div class="columns is-mobile">
-                            <div class="column is-12 is-offset-2">
-                                {!! $depositos->render() !!}
-                            </div>
-                        </div>
-                    </div>
-                @else
-                    <br>
-                    <h3 class="title is-2 has-text-centered">No se encontraron Depositos</h3>
-                @endif
-            </div>
-        </div>
-    </div>
-@endsection
 
-@section('javascripts')
-    @parent
+        @if ($depositos != NULL)
+            <div class="bg-white rounded-lg shadow overflow-hidden">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Deposito</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Dirección</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Teléfonos</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ciudad</th>
+                            <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Permite Facturar</th>
+                            <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        @foreach ($depositos as $c)
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $c->nombre }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $c->direccion }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $c->telefono }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $c->ciudades->nombre }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-center">{{ $c->factura == 1 ? 'SI' : 'NO' }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-center">
+                                    <div class="flex justify-center gap-2">
+                                        <a class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm" href="{{ route('depositos.edit', ['depositos' => $c->id]) }}">Editar</a>
+                                        <form action="{{ route('depositos.destroy', ['depositos' => $c->id]) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm confirmation">Eliminar</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-4">
+                {!! $depositos->render() !!}
+            </div>
+        @else
+            <div class="bg-white rounded-lg shadow p-8 text-center">
+                <p class="text-gray-500">No se encontraron registros</p>
+            </div>
+        @endif
+    </div>
 @endsection

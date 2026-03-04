@@ -2,35 +2,24 @@
 
 @extends('dralf.layouts.base')
 
-@section('stylesheets')
-    @parent
-@endsection
 
-@include('dralf.layouts._nav')
 
 @section('content')
     <div class="container">
-        <div class="columns is-mobile">
-            <div class="column is-offset-1 is-10">
-                <h4 class="has-text-centered title is-4">
+        <div class="flex flex-wrap">
+            <div class="w-full md:w-5/6 md:col-start-2">
+                <h4 class="text-center text-xl font-bold">
                     <br>
                     {{ 'Registro de Entrega' }}
                 </h4>
             </div>
-            {{--<div class="col-xs-2">
-                <a class="btn btn-primary" href="{{ route('entregas.create') }}">Crear Entrega</a>--}}
-            </div>
             <br>
-            <div class="column is-offset-1 is-10">
-                <a class="button is-primary" href="{{ route('entregas.index') }}"title="Crear Entrega">Crear Entrega</a>
-                <a class="button is-link" href="{{ route('entregas.delivery') }}" title="Relacionar Producto">Relacionar Productos</a>
-                <a class="button is-warning" href="{{ route('entregas.show_delivery') }}" title="Ver entregas">Ver Entregas</a>
+            <div class="w-full md:w-5/6 md:col-start-2">
+                <a class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded" href="{{ route('entregas.index') }}"title="Crear Entrega">Crear Entrega</a>
+                <a class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded" href="{{ route('entregas.delivery') }}" title="Relacionar Producto">Relacionar Productos</a>
+                <a class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded" href="{{ route('entregas.show_delivery') }}" title="Ver entregas">Ver Entregas</a>
             </div>
         </div>
     </div>
 @endsection
 
-  @section('javascripts')
-      @parent
-  @endsection
-{{-- {{ route('entregas.delivery') }} --}}

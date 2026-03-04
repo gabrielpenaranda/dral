@@ -2,94 +2,62 @@
 
 @extends('dralf.layouts.base')
 
-@section('stylesheets')
-    @parent
-@endsection
 
-@include('dralf.layouts._nav')
 
 @section('content')
     <br>
-    <div class="container">
-        <div class="columns is-mobile">
-            <div class="column is-8 is-offset-2 has-text-centered">
-                <h4 class="title is-4 has-text-centered">
+    <div class="container mx-auto px-4">
+        <div class="flex flex-wrap -mx-4 mb-4">
+            <div class="w-full md:w-2/3 mx-auto text-center">
+                <h4 class="text-xl font-bold text-center">
                     {{ 'Registro de Entregas' }}
                 </h4>
             </div>
-            {{-- <div class="column is-2">
-                <span class="title is-6 has-text-centered">
-                    {{ 'Registro de facturas' }}
-                </span>
-                <a class="button is-link" href="{{ route('facturas.createtotal') }}">
-                {{ 'Total' }}
-                </a>
-                <a class="button is-info" href="{{ route('facturas.createparcial') }}">
-                {{ 'Parcial' }}
-                </a>
-                <br>
-            </div> --}}
         </div>
-        <div class="columns is-mobile">
-            <div class="column is-12">
+        <div class="flex flex-wrap -mx-4">
+            <div class="w-full">
                 @if ($facturas != NULL)
-                    <div class="table-container">
-                    <table class="table is-fullwidth">
+                    <div class="overflow-x-auto">
+                    <table class="w-full">
                         <thead>
-                            <th class="has-text-left">Número</th>
-                            <th class="has-text-left">Documento</th>
-                            <th class="has-text-left">Fecha</th>
-                            <th class="has-text-left">Cliente</th>
-                            <th class="has-text-centered">Acciones</th>
+                            <th class="text-left px-4 py-2">Número</th>
+                            <th class="text-left px-4 py-2">Documento</th>
+                            <th class="text-left px-4 py-2">Fecha</th>
+                            <th class="text-left px-4 py-2">Cliente</th>
+                            <th class="text-center px-4 py-2">Acciones</th>
                         </thead>
                         <tbody>
                             @foreach ($facturas as $f)
                                 <tr>
-                                    <td class="is-size-7 has-text-left">
+                                    <td class="text-sm text-left px-4 py-2">
                                         {{ $f->numero }}
                                     </td>
-                                    <td class="is-size-7 has-text-left">
+                                    <td class="text-sm text-left px-4 py-2">
                                         @if ($f->documento == "factura")
                                             {{ "Factura" }}
                                         @else
                                             {{ "Nota de Entrega" }}
                                         @endif
                                     </td>
-                                    <td class="is-size-7 has-text-left">
+                                    <td class="text-sm text-left px-4 py-2">
                                         {{ date("d-m-Y", strtotime($f->fecha)) }}
                                     </td>
-                                    <td class="is-size-7 has-text-left">
+                                    <td class="text-sm text-left px-4 py-2">
                                         {{ $f->terceros->nombre }}
                                     </td>
                                     <td>
                                         @if (Auth::check())
-                                            {{-- <form action="{{ route('facturas.destroy', ['factura' => $f->id]) }}" method='POST'>
-                                                {{ csrf_field() }}
-                                                {{ method_field('DELETE') }}
-                                                <button class="btn btn-danger" title="Eliminar"><span class="glyphicon glyphicon-trash" aria-hidden="true"></span></button> --}}
-                                                <div class="buttons has-addons is-centered">
-
-
-                                                {{-- <a class="button is-primary is-small is-outlined" href="{{ route('detailfacturas.index', ['facturas' => $f->id, 'modulo' => $modulo]) }}" title="Agregar productos"><span class="glyphicon glyphicon-plus" aria-hidden="true">Agregar Productos</span></a> --}}
+                                            <div class="flex justify-center gap-2">
                                                 @if ($f->entregado == 'N')
-                                                <a class="button is-danger is-outlined is-small" href="{{ route('entregas.total', ['facturas' => $f->id, 'modulo' => $f->documento]) }}" title="Entrega total">Total</a>
+                                                <a class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm" href="{{ route('entregas.total', ['facturas' => $f->id, 'modulo' => $f->documento]) }}" title="Entrega total">Total</a>
                                                 @endif
                                                 @if ($f->entregado == 'P' || $f->entregado == 'N')
-                                                <a class="button is-link is-outlined is-small" href="{{ route('entregas.parcial', ['facturas' => $f->id, 'modulo' => $f->documento]) }}" title="Entrega parcial">Parcial</a>
+                                                <a class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm" href="{{ route('entregas.parcial', ['facturas' => $f->id, 'modulo' => $f->documento]) }}" title="Entrega parcial">Parcial</a>
                                                 @endif
                                                 @if ($f->entregado == 'E'  || $f->entregado == 'P')
-                                                <a class="button is-success is-small is-primary is-outlined" href="{{ route('entregas.show', ['facturas' => $f->id, 'modulo' => $f->documento]) }}" title="Ver entregas">Ver</a>
+                                                <a class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded text-sm" href="{{ route('entregas.show', ['facturas' => $f->id, 'modulo' => $f->documento]) }}" title="Ver entregas">Ver</a>
                                                 @endif
-
-                                                {{-- <a class="btn btn-primary btn-sm" href="{{ route('facturas.create', ['facturas' => $f->id, 'modulo' => $modulo]) }}" title="Agregar entrega"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span></a>
-
-                                                <a class="btn btn-success btn-sm" href="{{ route('facturas.selectdelivery', ['facturas' => $f->id, 'modulo' => $modulo]) }}" title="Agregar productos a entrega"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span></a>
-
-                                                <a class="btn btn-orange btn-sm" href="{{ route('facturas.show_delivery_detail', ['facturas' => $f->id, 'modulo' => $modulo]) }}" title="Ver facturas"><span class="glyphicon glyphicon-eye-open" aria-hidden="true"></span></a> --}}
-                                                </div>
-
-
-                                            {{-- </form> --}}
+                                            </div>
                                         @endif
                                     </td>
                                 </tr>
@@ -97,9 +65,9 @@
                         </tbody>
                     </table>
                     </div>
-                    <div class="container">
-                        <div class="columns is-mobile">
-                            <div class="column is-12">
+                    <div class="container mx-auto mt-4">
+                        <div class="flex flex-wrap -mx-4">
+                            <div class="w-full">
                                 {!! $facturas->render() !!}
                             </div>
                         </div>
@@ -110,6 +78,3 @@
     </div>
 @endsection
 
-  @section('javascripts')
-      @parent
-  @endsection

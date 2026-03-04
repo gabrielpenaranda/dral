@@ -1,78 +1,51 @@
-{{-- PRODUCTO --}}
-
 @extends('dralf.layouts.base')
 
-@section('stylesheets')
-    @parent
-@endsection
-
-@include('dralf.layouts._nav')
+@section('title', 'Unidad de Medida')
 
 @section('content')
-    <br>
-    <div class="container">
-        <div class="columns is-mobile">
-            <div class="column is-6 is-offset-3">
-                <h3 class="title is-4 has-text-centered">Unidad de Medida</h3>
-            </div>
-            <div class="column is-3">
-                <a class="button is-primary" href="{{ route('unidadmedidas.create') }}">Crear Unidad de Medida</a>
-            </div>
+    <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">Unidad de Medida</h2>
+            <a class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded shadow" href="{{ route('unidadmedidas.create') }}">Crear</a>
         </div>
-        <div class="columns is-mobile">
-            <div class="column is-5 is-offset-4">
-                @if ($unidadmedidas != NULL)
-                    <div class="table-container">
-                        <table class="table is-fullwidth">
-                            <thead>
-                                <th class="has-text-left">Unidad</th>
-                                <th class="has-text-left">Abreviatura</th>
-                                <th class="has-text-centered">Acciones</th>
-                            </thead>
-                            <tbody>
-                                @foreach ($unidadmedidas as $u)
-                                    <tr>
-                                        <td class="is-size-7 has-text-left">
-                                            {{ $u->unidad }}
-                                        </td>
-                                        <td class="is-size-7 has-text-left">
-                                            {{ $u->abreviatura }}
-                                        </td>
-                                        <td>
-                                            @if (Auth::check())
-                                                <form action="{{ route('unidadmedidas.destroy', ['unidadmedidas' => $u->id]) }}" method='POST'>
-                                                    {{ csrf_field() }}
-                                                    {{ method_field('DELETE') }}
-                                                    <div class="buttons has-addons is-centered">
-                                                        <a class="button is-link is-small is-outlined" href="{{ route('unidadmedidas.edit', ['unidadmedidas' => $u->id]) }}" title="Editar">Editar</a>
-                                                        <button class="button is-danger is-small is-outlined confirmation" onclick="" title="Eliminar">Eliminar</button>
-                                                    </div>
-                                                </form>
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="container">
-                        <div class="columns is-mobile">
-                            <div class="column is-6 is-offset-2">
-                                {!! $unidadmedidas->render() !!}
-                                <div class="is-centered">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @else
-                    <br>
-                    <h3 class="title is-2 has-text-centered">No se encontraron Unidad de Medidas</h3>
-                @endif
-            </div>
-        </div>
-    </div>
-@endsection
 
-@section('javascripts')
-    @parent
+        @if ($unidadmedidas != NULL)
+            <div class="bg-white rounded-lg shadow overflow-hidden">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Unidad</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Abreviatura</th>
+                            <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        @foreach ($unidadmedidas as $u)
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $u->unidad }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $u->abreviatura }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-center">
+                                    <div class="flex justify-center gap-2">
+                                        <a class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm" href="{{ route('unidadmedidas.edit', ['unidadmedidas' => $u->id]) }}">Editar</a>
+                                        <form action="{{ route('unidadmedidas.destroy', ['unidadmedidas' => $u->id]) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm confirmation">Eliminar</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-4">
+                {!! $unidadmedidas->render() !!}
+            </div>
+        @else
+            <div class="bg-white rounded-lg shadow p-8 text-center">
+                <p class="text-gray-500">No se encontraron registros</p>
+            </div>
+        @endif
+    </div>
 @endsection

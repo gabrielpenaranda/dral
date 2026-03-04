@@ -1,10 +1,10 @@
 {{-- VER FACTURA --}}
 
-<div class="container">
+<div class="container mx-auto px-4">
 
-    <div class="columns is-mobile">
-        <div class="column is-8 is-offset-1">
-            <h4 class="title is-4 has-text-centered">
+    <div class="flex flex-wrap -mx-4 mb-4">
+        <div class="w-full md:w-2/3 lg:w-3/4 mx-auto">
+            <h4 class="text-xl font-bold text-center">
             @if ($modulo == "factura")
                 {{ 'Factura' }}
             @else
@@ -12,44 +12,44 @@
             @endif
             </h4>
         </div>
-        <div class="column is-2">
-            <a class="button is-danger"
+        <div class="w-full md:w-1/6">
+            <a class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded inline-block"
                 href="{{ route('facturas.index', ['modulo' => $modulo]) }}">Regresar</a>
         </div>
     </div>
 
-    <div class="columns is-mobile">
-        <div class="column is-10 is-offset-1">
-            <div class="table-container">
+    <div class="flex flex-wrap -mx-4 mb-4">
+        <div class="w-full px-4">
+            <div class="overflow-x-auto">
 
-                <table class="table is-fullwidth">
+                <table class="w-full">
                     <thead>
-                        <th class="text-left">Número Factura</th>
-                        <th class="text-left">Cliente</th>
-                        <th class="text-left">Fecha</th>
-                        <th class="text-left">Monto</th>
-                        <th class="text-left">IVA</th>
-                        <th class="text-left">Total</th>
+                        <th class="text-left px-4 py-2">Número Factura</th>
+                        <th class="text-left px-4 py-2">Cliente</th>
+                        <th class="text-left px-4 py-2">Fecha</th>
+                        <th class="text-left px-4 py-2">Monto</th>
+                        <th class="text-left px-4 py-2">IVA</th>
+                        <th class="text-left px-4 py-2">Total</th>
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="text-left">
+                            <td class="text-left px-4 py-2">
                                 {{ $facturas->numero }}
                             </td>
-                            <td class="text-left">
+                            <td class="text-left px-4 py-2">
                                 {{ $facturas->terceros->nombre}}
                             </td>
-                            <td class="text-left">
+                            <td class="text-left px-4 py-2">
                                 {{ date("d-m-Y", strtotime($facturas->fecha)) }}
                             </td>
-                            <td class="text-left">
+                            <td class="text-left px-4 py-2">
                                 {{ number_format($facturas->monto, 2, ',', '.') }}
                             </td>
-                            <td class="text-left">
+                            <td class="text-left px-4 py-2">
                                 {{ number_format($facturas->iva, 2, ',', '.') }}
                             </td>
                             @php $total = $facturas->monto + $facturas->iva; @endphp
-                            <td class="text-left">
+                            <td class="text-left px-4 py-2">
                                 {{ number_format($total, 2, ',', '.') }}
                             </td>
                         </tr>
@@ -62,29 +62,29 @@
 
 </div>
 
-<div class="columns is-mobile">
-    <div class="column is-10 is-offset-1">
-        <div class="table-container">
-            <table class="table is-fullwidth">
+<div class="flex flex-wrap -mx-4 mb-4">
+    <div class="w-full px-4">
+        <div class="overflow-x-auto">
+            <table class="w-full">
                 <thead>
-                    <th>Producto</th>
-                    <th>Lote</th>
-                    <th class="has-text-centered">Cantidad</th>
-                    <th class="has-text-centered">Precio</th>
+                    <th class="text-left px-4 py-2">Producto</th>
+                    <th class="text-left px-4 py-2">Lote</th>
+                    <th class="text-center px-4 py-2">Cantidad</th>
+                    <th class="text-right px-4 py-2">Precio</th>
                 </thead>
                 <tbody>
                     @foreach($detallefacturas as $d)
                     <tr>
-                        <td>
+                        <td class="px-4 py-2">
                             {{ $d->lotes->productos->nombre }}
                         </td>
-                        <td>
+                        <td class="px-4 py-2">
                             {{ $d->lotes->numero }}
                         </td>
-                        <td class="has-text-centered">
+                        <td class="text-center px-4 py-2">
                             {{ $d->cantidad }}
                         </td>
-                        <td class="has-text-right">
+                        <td class="text-right px-4 py-2">
                             {{ number_format($d->precio, 2, ',', '.') }}
                         </td>
                     </tr>
@@ -95,9 +95,9 @@
     </div>
 </div>
 
-<div class="column is-2 is-offset-1">
+<div class="w-full md:w-1/6 mx-4">
     <div class="control">
-        <a class="button is-success confirmation"
+        <a class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded inline-block confirmation"
             href="{{ route('facturas.fprint', ['facturas' => $facturas->id, 'modulo' => $modulo]) }}">Imprimir</a>
     </div>
 </div>

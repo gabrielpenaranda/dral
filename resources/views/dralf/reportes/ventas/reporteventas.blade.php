@@ -4,22 +4,16 @@
     {{ $titulo }}
 @endsection
 
-@section('stylesheets')
-    @parent
-    <link rel="stylesheet" href="{{ asset('css/jquery-ui.theme.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/jquery-ui.structure.min.css') }}">
-@endsection
 
-@include('dralf.layouts._nav')
 
 @section('content')
     
-    <div class="container">
+    <div class="container mx-auto px-4">
 
-        <div class="columns is-mobile">
-            <div class="column is-6 is-offset-3">
+        <div class="flex flex-wrap -mx-4 mb-4">
+            <div class="w-full md:w-1/2 mx-auto">
                 <br>
-                <h3 class="title is-4 has-text-centered">Reporte de Ventas</h3>
+                <h3 class="text-xl font-bold text-center">Reporte de Ventas</h3>
                 <br>
             </div>
         </div>
@@ -28,28 +22,28 @@
 
             {{ csrf_field() }}
 
-            <div class="columns is-mobile">
-                <div class="column is-3 is-offset-3">
+            <div class="flex flex-wrap -mx-4 mb-4">
+                <div class="w-full md:w-1/4 mx-auto">
                     <div class="field">
                         <div class="control">
-                            <label for="fecha_desde" class="is-size-7 has-text-weight-bold">Desde:</label>
-                            <input type="text" name="fecha_desde" id="datepicker" class="input is-small" />
+                            <label for="fecha_desde" class="text-sm font-bold">Desde:</label>
+                            <input type="text" name="fecha_desde" id="datepicker" class="w-full px-3 py-2 border border-gray-300 rounded" />
                         </div>
                     </div>
                 </div>
-                <div class="column is-3">
+                <div class="w-full md:w-1/4">
                     <div class="field">
                         <div class="control">
-                            <label for="fecha_hasta" class="is-size-7 has-text-weight-bold">Hasta:</label>
-                            <input type="text" name="fecha_hasta" id="datepicker1" class="input is-small" />
+                            <label for="fecha_hasta" class="text-sm font-bold">Hasta:</label>
+                            <input type="text" name="fecha_hasta" id="datepicker1" class="w-full px-3 py-2 border border-gray-300 rounded" />
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="columns is-mobile">
-                <div class="column is-6 is-offset-3">
-                    <button type="submit" class="button is-success">Enviar</button>
+            <div class="flex flex-wrap -mx-4 mb-4">
+                <div class="w-full md:w-1/2 mx-auto">
+                    <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">Enviar</button>
                 </div>
             </div>
              <br>
@@ -59,41 +53,3 @@
 
 @endsection
 
-@section('javascripts')
-    @parent
-    <script type="text/javascript" src="{{ asset('js/jquery-ui.min.js') }}"></script>
-    <script type="text/javascript">
-    $( function() {
-        $( "#datepicker" ).datepicker({
-                //minDate: -5,
-                maxDate: "+0D",
-                dateFormat: 'dd-mm-yy',
-                dayNamesMin: [ "Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sa" ],
-                monthNames: [ "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Deciembre" ],
-                beforeShow: function (input, inst) {
-                var rect = input.getBoundingClientRect();
-                setTimeout(function () {
-                    inst.dpDiv.css({ top: rect.top + 40, left: rect.left + 0 });
-                }, 0);
-            }
-            });
-    } );
-    </script>
-    <script type="text/javascript">
-    $( function() {
-        $( "#datepicker1" ).datepicker({
-            //minDate: +0,
-            maxDate: "+0D",
-            dateFormat: 'dd-mm-yy',
-            dayNamesMin: [ "Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sa" ],
-            monthNames: [ "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Deciembre" ],
-            beforeShow: function (input, inst) {
-                var rect = input.getBoundingClientRect();
-                setTimeout(function () {
-                    inst.dpDiv.css({ top: rect.top + 40, left: rect.left + 0 });
-                }, 0);
-            }
-         });
-    } );
-    </script>
-@endsection

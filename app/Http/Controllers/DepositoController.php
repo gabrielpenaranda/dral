@@ -5,9 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Http\Requests\CreateDepositoRequest;
 use App\Http\Requests\UpdateDepositoRequest;
-use App\Deposito;
-use App\Ciudad;
-use App\Bitacora;
+use App\Models\Deposito;
+use App\Models\Ciudad;
+use App\Models\Bitacora;
 
 class DepositoController extends Controller
 {

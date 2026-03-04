@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Requests\CreateCobroController;
 
-use App\Factura;
-use App\Cobro;
+use App\Models\Factura;
+use App\Models\Cobro;
 
 class CobroController extends Controller
 {

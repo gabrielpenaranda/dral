@@ -4,11 +4,7 @@
 {{ $titulo }}
 @endsection
 
-@section('stylesheets')
-@parent
-@endsection
 
-@include('dralf.layouts._nav')
 
 @section('content')
 
@@ -18,21 +14,21 @@ $acumulador_monto = 0;
 $acumulador_iva = 0;
 @endphp
 
-<div class="container">
+<div class="container mx-auto px-4">
 
-    <div class="columns is-mobile">
-        <div class="column is-8 is-offset-2">
+    <div class="flex flex-wrap -mx-4 mb-4">
+        <div class="w-full md:w-2/3 mx-auto">
             <br>
-            <h3 class="title is-4 has-text-centered">Reporte General de Ventas x Tercero desde
+            <h3 class="text-xl font-bold text-center">Reporte General de Ventas x Tercero desde
                 {{ $desde }} hasta {{ $hasta }}</h3>
         </div>
     </div>
 
-    <div class="columns is-mobile">
-        <div class="column is-12">
+    <div class="flex flex-wrap -mx-4">
+        <div class="w-full">
             @if ($terceros != "null")
-            <div class="table-container">
-                <table class="table is-fullwidth">
+            <div class="overflow-x-auto">
+                <table class="w-full">
                     @foreach($terceros as $t)
                     @php
                     $acumulador = 0;
@@ -40,9 +36,6 @@ $acumulador_iva = 0;
                     $acumulador_iva = 0;
                     @endphp
                     <thead>
-                        {{-- <th class="has-text-centered">RIF</th>
-                        <th class="has-text-left">Nombre</th>
-                        <th class="has-text-left">Razón Social</th> --}}
                         <th></th>
                         <th></th>
                         <th></th>
@@ -52,24 +45,24 @@ $acumulador_iva = 0;
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="title is-6 has-text-link has-text-centered">
+                            <td class="text-lg font-bold text-blue-600 text-center px-4 py-2">
                                 {{ $t->rif }}
                             </td>
-                            <td class="title is-6 has-text-left">
+                            <td class="text-lg font-bold text-left px-4 py-2">
                                 {{ $t->nombre }}
                             </td>
-                            <td class="title is-6 has-text-left">
+                            <td class="text-lg font-bold text-left px-4 py-2">
                                 {{ $t->razon_social }}
                             </td>
                         </tr>
                     </tbody>
                     <thead>
-                        <th class="has-text-left">Documento</th>
-                        <th class="has-text-centered">Número</th>
-                        <th class="has-text-centered">Fecha</th>
-                        <th class="has-text-right">Monto</th>
-                        <th class="has-text-right">IVA</th>
-                        <th class="has-text-right">Total</th>
+                        <th class="text-left px-4 py-2">Documento</th>
+                        <th class="text-center px-4 py-2">Número</th>
+                        <th class="text-center px-4 py-2">Fecha</th>
+                        <th class="text-right px-4 py-2">Monto</th>
+                        <th class="text-right px-4 py-2">IVA</th>
+                        <th class="text-right px-4 py-2">Total</th>
                     </thead>
                     @foreach($factura[$t->id] as $f)
                     <tbody>
@@ -77,7 +70,7 @@ $acumulador_iva = 0;
                             @php
                             $total = 0;
                             @endphp
-                            <td class="is-size-7 has-text-left">
+                            <td class="text-sm text-left px-4 py-2">
                                 @if ($f->documento == "factura")
                                 {{ "FACTURA" }}
                                 @else
@@ -85,16 +78,16 @@ $acumulador_iva = 0;
                                 @endif
                             </td>
 
-                            <td class="is-size-7 has-text-centered">
+                            <td class="text-sm text-center px-4 py-2">
                                 {{ $f->numero}}
                             </td>
-                            <td class="is-size-7 has-text-centered">
+                            <td class="text-sm text-center px-4 py-2">
                                 {{ date('d-m-Y', strtotime($f->fecha)) }}
                             </td>
-                            <td class="is-size-7 has-text-right">
+                            <td class="text-sm text-right px-4 py-2">
                                 {{ number_format($f->monto, 2, ',', '.')}}
                             </td>
-                            <td class="is-size-7 has-text-right">
+                            <td class="text-sm text-right px-4 py-2">
                                 {{ number_format($f->iva, 2, ',', '.')}}
                             </td>
                             @php
@@ -103,7 +96,7 @@ $acumulador_iva = 0;
                             $total = $f->monto + $f->iva;
                             $acumulador += $total;
                             @endphp
-                            <td class="is-size-7 has-text-right">
+                            <td class="text-sm text-right px-4 py-2">
                                 {{ number_format($total, 2, ',', '.')}}
                             </td>
                         </tr>
@@ -111,19 +104,19 @@ $acumulador_iva = 0;
                     @endforeach
                     <tbody>
                         <tr>
-                            <td class="is-size-7 has-text-centered">
+                            <td class="text-sm text-center px-4 py-2">
                             </td>
-                            <td class="is-size-7 has-text-centered">
+                            <td class="text-sm text-center px-4 py-2">
                             </td>
-                            <td class="is-size-7 has-text-centered">
+                            <td class="text-sm text-center px-4 py-2">
                             </td>
-                            <td class="title is-6 has-text-right">
+                            <td class="text-lg font-bold text-right px-4 py-2">
                                 {{ number_format($acumulador_monto, 2, ',', '.')}}
                             </td>
-                            <td class="title is-6 has-text-right">
+                            <td class="text-lg font-bold text-right px-4 py-2">
                                 {{ number_format($acumulador_iva, 2, ',', '.')}}
                             </td>
-                            <td class="title is-6 has-text-right">
+                            <td class="text-lg font-bold text-right px-4 py-2">
                                 {{ number_format($acumulador, 2, ',', '.')}}
                             </td>
                         </tr>
@@ -134,7 +127,7 @@ $acumulador_iva = 0;
             </div>
             @else
             <br>
-            <h3 class="title is-4 has-text-centered">No se encontraron registros para el rango de
+            <h3 class="text-xl font-bold text-center">No se encontraron registros para el rango de
                 fecha seleccionado.</h3>
             @endif
         </div>
@@ -143,6 +136,3 @@ $acumulador_iva = 0;
 
 @endsection
 
-@section('javascripts')
-@parent
-@endsection

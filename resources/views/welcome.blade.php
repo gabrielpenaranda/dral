@@ -1,111 +1,32 @@
 <!doctype html>
 <html lang="{{ app()->getLocale() }}">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <!-- CSRF Token -->
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>Laravel {{ app()->version() }}</title>
+    <title>Laboratorio Dr. Alf</title>
 
-        <!-- Fonts -->
-        <link href="https://fonts.googleapis.com/css?family=Raleway:100,600" rel="stylesheet" type="text/css">
-
-        <!-- Styles -->
-        <link href="{{ asset('css/app.css') }}" rel="stylesheet">
-
-        <!-- Styles -->
-        <style>
-            html, body {
-                background-color: #fff;
-                color: #636b6f;
-                font-family: 'Raleway', sans-serif;
-                font-weight: 100;
-                height: 100vh;
-                margin: 0;
-            }
-
-            .full-height {
-                height: 100vh;
-            }
-
-            .flex-center {
-                align-items: center;
-                display: flex;
-                justify-content: center;
-            }
-
-            .position-ref {
-                position: relative;
-            }
-
-            .top-right {
-                position: absolute;
-                right: 10px;
-                top: 18px;
-            }
-
-            .content {
-                text-align: center;
-            }
-
-            .title {
-                font-size: 84px;
-            }
-
-            .links > a {
-                color: #636b6f;
-                padding: 0 25px;
-                font-size: 12px;
-                font-weight: 600;
-                letter-spacing: .1rem;
-                text-decoration: none;
-                text-transform: uppercase;
-            }
-
-            .versioninfo {
-                color: #636b6f;
-                padding: 0 25px;
-                font-size: 12px;
-                font-weight: 600;
-                letter-spacing: .1rem;
-                text-decoration: none;
-            }
-
-            .framwork_title {
-                font-weight: 600;
-                padding-top: 20px;
-            }
-
-            .m-b-md {
-                margin-bottom: 30px;
-            }
-        </style>
-    </head>
-    <body>
-        <div class="flex-center position-ref full-height">
-            @if (Route::has('login'))
-                <div class="top-right links">
-                    @auth
-                        <a href="{{ url('/dralf') }}">LabDrAlf</a>
-                    @else
-                        <a class="button is-small is-outlined" href="{{ route('login') }}">Login</a>
-                        <a class="button is-small is-outlined" href="{{ route('register') }}">Registro</a>
-                    @endauth
-                </div>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div class="absolute top-4 right-4 flex gap-3">
+        @auth
+            <a href="{{ url('/dralf') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded shadow">LabDrAlf</a>
+        @else
+            <a href="{{ route('login') }}" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded shadow">Login</a>
+            @if (Route::has('register'))
+                <a href="{{ route('register') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded shadow">Registro</a>
             @endif
+        @endauth
+    </div>
 
-            <div class="content">
-                <div class="title m-b-md">
-                    <img src="{{ asset('img/logo.png') }}" alt="Laboratorio DRALF C.A." class="image">
-                </div>
-            </div>
+    <div class="text-center">
+        <div class="mb-8">
+            <img src="{{ asset('img/logo.png') }}" alt="Laboratorio DRALF C.A." class="mx-auto" style="max-width: 400px;">
         </div>
-
-        <script src="{{ asset('js/app.js') }}"></script>
-        {{-- <script src="{{ asset('vendor/jquery/jquery-3.2.1.min.js') }}"></script> --}}
-        {{-- <script src="{{ asset('vendor/bootstrap4/js/bootstrap.min.js') }}"></script> --}}
-    </body>
+    </div>
+</body>
 </html>

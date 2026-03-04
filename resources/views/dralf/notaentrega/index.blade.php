@@ -2,11 +2,7 @@
 
 @extends('dralf.layouts.base')
 
-@section('stylesheets')
-    @parent
-@endsection
 
-@include('dralf.layouts._nav')
 
 @section('content')
     <div class="container">
@@ -86,6 +82,3 @@
     </div>
 @endsection
 
-  @section('javascripts')
-      @parent
-  @endsection

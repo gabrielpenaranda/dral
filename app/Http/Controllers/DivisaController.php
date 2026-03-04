@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\Producto;
-use App\Bitacora;
-use App\Divisa;
+use App\Models\Producto;
+use App\Models\Bitacora;
+use App\Models\Divisa;
 
 class DivisaController extends Controller
 {

@@ -4,34 +4,30 @@
 {{ $titulo }}
 @endsection
 
-@section('stylesheets')
-@parent
-@endsection
 
-@include('dralf.layouts._nav')
 
 @section('content')
 
-<div class="container">
+<div class="container mx-auto px-4">
 
-    <div class="columns is-mobile">
-        <div class="column is-8 is-offset-2">
+    <div class="flex flex-wrap -mx-4 mb-4">
+        <div class="w-full md:w-2/3 mx-auto">
             <br>
-            <h3 class="title is-4 has-text-centered">Reporte de Ventas x Producto desde {{ $desde }}
+            <h3 class="text-xl font-bold text-center">Reporte de Ventas x Producto desde {{ $desde }}
                 hasta {{ $hasta }}</h3>
         </div>
     </div>
 
-    <div class="columns is-mobile">
-        <div class="column is-12">
+    <div class="flex flex-wrap -mx-4">
+        <div class="w-full">
             @if ($productos != "null")
-            <div class="table-container">
-                <table class="table is-fullwidth">
+            <div class="overflow-x-auto">
+                <table class="w-full">
                     <thead>
-                        <th class="has-text-centered">Código</th>
-                        <th class="has-text-left">Producto</th>
-                        <th class="has-text-centered">Cantidad Vendida</th>
-                        <th class="has-text-right">Monto (sin IVA)</th>
+                        <th class="text-center px-4 py-2">Código</th>
+                        <th class="text-left px-4 py-2">Producto</th>
+                        <th class="text-center px-4 py-2">Cantidad Vendida</th>
+                        <th class="text-right px-4 py-2">Monto (sin IVA)</th>
                     </thead>
                     <tbody>
                         @php
@@ -40,16 +36,16 @@
                         @foreach ($productos as $p)
                         @if ($aproducto[$p->id] > 0)
                         <tr>
-                            <td class="is-size-7 has-text-centered">
+                            <td class="text-sm text-center px-4 py-2">
                                 {{ $p->codigo }}
                             </td>
-                            <td class="is-size-7 has-text-left">
+                            <td class="text-sm text-left px-4 py-2">
                                 {{ $p->nombre }}
                             </td>
-                            <td class="is-size-7 has-text-centered">
+                            <td class="text-sm text-center px-4 py-2">
                                 {{ $aproducto[$p->id] }}
                             </td>
-                            <td class="is-size-7 has-text-right">
+                            <td class="text-sm text-right px-4 py-2">
                                 {{ number_format($amonto[$p->id], 2, ',', '.') }}
                             </td>
                         </tr>
@@ -59,13 +55,13 @@
                         @endif
                         @endforeach
                         <tr>
-                            <td class="is-size-7 has-text-centered">
+                            <td class="text-sm text-center px-4 py-2">
                             </td>
-                            <td class="is-size-7 has-text-left">
+                            <td class="text-sm text-left px-4 py-2">
                             </td>
-                            <td class="is-size-7 has-text-centered">
+                            <td class="text-sm text-center px-4 py-2">
                             </td>
-                            <td class="title is-6 has-text-right">
+                            <td class="text-lg font-bold text-right px-4 py-2">
                                 {{ number_format($acumulador, 2, ',', '.') }}
                             </td>
                         </tr>
@@ -75,22 +71,12 @@
             </div>
             @else
             <br>
-            <h3 class="title is-4 has-text-centered">No se encontraron registros para el rango de
+            <h3 class="text-xl font-bold text-center">No se encontraron registros para el rango de
                 fecha seleccionado.</h3>
             @endif
         </div>
     </div>
-    {{-- <div class="columns is-mobile">
-        <div class="column is-offset-6 is-6">
-            <br>
-            <span class="title is-4 has-text-centered">Total Ventas
-                {{ number_format($acumulador, 2, ',', '.') }}</span>
-</div>
-</div> --}}
 </div>
 
 @endsection
 
-@section('javascripts')
-@parent
-@endsection

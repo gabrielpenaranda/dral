@@ -86,6 +86,3 @@
 </div>
 @endsection
 
-@section('javascripts')
-    @parent
-@show

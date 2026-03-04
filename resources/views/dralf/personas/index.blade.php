@@ -1,98 +1,61 @@
-{{-- PRODUCTO --}}
-
 @extends('dralf.layouts.base')
 
-@section('stylesheets')
-    @parent
-@endsection
-
-@include('dralf.layouts._nav')
+@section('title', 'Personas')
 
 @section('content')
-    <br>
-    <div class="container">
-        <div class="columns is-mobile">
-            <div class="column is-6 is-offset-3">
-                <h3 class="title is-4 has-text-centered">Persona</h3>
-            </div>
-            <div class="column is-3">
-                <a class="button is-primary" href="{{ route('personas.create') }}">Crear Persona</a>
-            </div>
+    <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">Persona</h2>
+            <a class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded shadow" href="{{ route('personas.create') }}">Crear</a>
         </div>
-        <div class="columns is-mobile">
-            <div class="column is-10 is-offset-1">
-                @if ($personas != NULL)
-                    <div class="table-container">
-                        <table class="table is-fullwidth">
-                            <thead>
-                                <th class="has-text-left">Apellido</th>
-                                <th class="has-text-left">Nombre</th>
-                                <th class="has-text-left">Cargo</th>
-                                <th class="has-text-left">Tipo persona</th>
-                                <th class="has-text-left">Tercero</th>
-                                <th class="has-text-left">Teléfono</th>
-                                <th class="has-text-left">Email</th>
-                                <th class="has-text-centered">Acciones</th>
-                            </thead>
-                            <tbody>
-                                @foreach ($personas as $p)
-                                    <tr>
-                                        <td class="is-size-7 has-text-left">
-                                            {{ $p->apellido }}
-                                        </td>
-                                        <td class="is-size-7 has-text-left">
-                                            {{ $p->nombre }}
-                                        </td>
-                                        <td class="is-size-7 has-text-left">
-                                            {{ $p->cargo }}
-                                        </td>
-                                        <td class="is-size-7 has-text-left">
-                                            {{ $p->tipopersonas->nombre }}
-                                        </td>
-                                        <td class="is-size-7 has-text-left">
-                                            {{ $p->terceros->nombre }}
-                                        </td>
-                                        <td class="is-size-7 has-text-left">
-                                            {{ $p->telefono }}
-                                        </td>
-                                        <td class="is-size-7 has-text-left">
-                                            {{ $p->email }}
-                                        </td>
-                                        <td>
-                                            @if (Auth::check())
-                                                <form action="{{ route('personas.destroy', ['personas' => $p->id]) }}" method='POST'>
-                                                    {{ csrf_field() }}
-                                                    {{ method_field('DELETE') }}
-                                                    <div class="buttons has-addons is-centered">
-                                                        <a class="button is-link is-small is-outlined" href="{{ route('personas.edit', ['personas' => $p->id]) }}" title="Editar">Editar</a>
-                                                        <button class="button is-danger is-small is-outlined confirmation" onclick="" title="Eliminar">Eliminar</button>
-                                                    </div>
-                                                </form>
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="container">
-                        <div class="columns is-mobile">
-                            <div class="column is-6 is-offset-2">
-                                {!! $personas->render() !!}
-                                <div class="is-centered">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @else
-                    <br>
-                    <h3 class="title is-2 has-text-centered">No se encontraron Personas</h3>
-                @endif
-            </div>
-        </div>
-    </div>
-@endsection
 
-@section('javascripts')
-    @parent
+        @if ($personas != NULL)
+            <div class="bg-white rounded-lg shadow overflow-hidden">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Apellido</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nombre</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Cargo</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tipo Persona</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tercero</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Teléfono</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
+                            <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        @foreach ($personas as $p)
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $p->apellido }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $p->nombre }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $p->cargo }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $p->tipopersonas->nombre }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $p->terceros->nombre }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $p->telefono }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $p->email }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-center">
+                                    <div class="flex justify-center gap-2">
+                                        <a class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm" href="{{ route('personas.edit', ['personas' => $p->id]) }}">Editar</a>
+                                        <form action="{{ route('personas.destroy', ['personas' => $p->id]) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm confirmation">Eliminar</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-4">
+                {!! $personas->render() !!}
+            </div>
+        @else
+            <div class="bg-white rounded-lg shadow p-8 text-center">
+                <p class="text-gray-500">No se encontraron registros</p>
+            </div>
+        @endif
+    </div>
 @endsection

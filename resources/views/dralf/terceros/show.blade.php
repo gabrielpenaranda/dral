@@ -1,34 +1,30 @@
 @extends('dralf.layouts.base')
 
-@section('stylesheets')
-  @parent
-@endsection
 
-@include('dralf.layouts._nav')
 
 @section('content')
 <div class="container">
 
-    <div class="columns is-mobile">
-        <div class="column is-6 is-offset-3">
+    <div class="flex flex-wrap">
+        <div class="w-full md:w-1/2 md:col-start-3">
             <br>
-            <h3 class="title is-4 has-text-centered">{{ $terceros->nombre }}</h3>
+            <h3 class="text-xl font-bold text-center">{{ $terceros->nombre }}</h3>
         </div>
-        <div class="column is-3">
+        <div class="w-full md:w-1/4">
             <br>
-            <a class="button is-warning" href="{{ route('terceros.index') }}">Regresar</a>
+            <a class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded" href="{{ route('terceros.index') }}">Regresar</a>
         </div>
     </div>
 
-    <div class="columns is-mobile">
-        <div class="column is-8 is-offset-2">
+    <div class="flex flex-wrap">
+        <div class="w-full md:w-2/3 md:col-start-2">
 
 
-            <div class="table-container">
-                <table class="table is-fullwidth">
+            <div class="overflow-x-auto">
+                <table class="w-full">
                     <thead>
                         <tr>
-                            <th class="is-size-7">Tipo de Tercero</th>
+                            <th class="text-sm">Tipo de Tercero</th>
                             <th> </th>
                             <th> </th>
                         </tr>
@@ -36,13 +32,13 @@
                     <tbody>
                         <tr>
                             @if ($terceros->cliente)
-                                <td class="is-size-7" class="is-size-7">CLIENTE</td>
+                                <td class="text-sm">CLIENTE</td>
                             @endif
                             @if ($terceros->proveedor)
-                                <td class="is-size-7" class="is-size-7">PROVEEDOR</td>
+                                <td class="text-sm">PROVEEDOR</td>
                             @endif
                             @if ($terceros->laboratorio)
-                                <td class="is-size-7" class="is-size-7">LABORATORIO</td>
+                                <td class="text-sm">LABORATORIO</td>
                             @endif
                         </tr>
                     </tbody>
@@ -52,24 +48,24 @@
         </div>
     </div>
 
-    <div class="columns is-mobile">
-        <div class="column is-8 is-offset-2">
+    <div class="flex flex-wrap">
+        <div class="w-full md:w-2/3 md:col-start-2">
 
 
-            <div class="table-container">
-                <table class="table is-fullwidth">
+            <div class="overflow-x-auto">
+                <table class="w-full">
                     <thead>
                         <tr>
-                            <th class="is-size-7">RIF</th>
-                            <th class="is-size-7">Razón Social</th>
+                            <th class="text-sm">RIF</th>
+                            <th class="text-sm">Razón Social</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="is-size-7">
+                            <td class="text-sm">
                                 {{ $terceros->rif }}
                             </td>
-                            <td class="is-size-7">
+                            <td class="text-sm">
                                 {{ $terceros->razon_social }}
                             </td>
                         </tr>
@@ -80,28 +76,28 @@
         </div>
     </div>
 
-    <div class="columns is-mobile">
-        <div class="column is-8 is-offset-2">
+    <div class="flex flex-wrap">
+        <div class="w-full md:w-2/3 md:col-start-2">
 
 
-            <div class="table-container">
-                <table class="table is-fullwidth">
+            <div class="overflow-x-auto">
+                <table class="w-full">
                     <thead>
                         <tr>
-                            <th class="is-size-7">Dirección</th>
-                            <th class="is-size-7" class="is-size-7">Ciudad</th>
-                            <th class="is-size-7" class="is-size-7">Estado</th>
+                            <th class="text-sm">Dirección</th>
+                            <th class="text-sm">Ciudad</th>
+                            <th class="text-sm">Estado</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="is-size-7" class="is-size-7">
+                            <td class="text-sm">
                                 {{ $terceros->direccion }}
                             </td>
-                            <td class="is-size-7" class="is-size-7">
+                            <td class="text-sm">
                                 {{ $terceros->ciudades->nombre }}
                             </td>
-                            <td class="is-size-7" class="is-size-7">
+                            <td class="text-sm">
                                 {{ $terceros->ciudades->estados->nombre }}
                             </td>
                         </tr>
@@ -112,24 +108,24 @@
         </div>
     </div>
 
-    <div class="columns is-mobile">
-        <div class="column is-8 is-offset-2">
+    <div class="flex flex-wrap">
+        <div class="w-full md:w-2/3 md:col-start-2">
 
 
-            <div class="table-container">
-                <table class="table is-fullwidth">
+            <div class="overflow-x-auto">
+                <table class="w-full">
                     <thead>
                         <tr>
-                            <th class="is-size-7">Teléfonos</th>
-                            <th class="is-size-7">E-mail</th>
+                            <th class="text-sm">Teléfonos</th>
+                            <th class="text-sm">E-mail</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="is-size-7">
+                            <td class="text-sm">
                                 {{ $terceros->telefono }}
                             </td>
-                            <td class="is-size-7">
+                            <td class="text-sm">
                                 {{ $terceros->email }}
                             </td>
                         </tr>
@@ -140,15 +136,15 @@
         </div>
     </div>
 
-    <div class="columns is-mobile">
-        <div class="column is-8 is-offset-2">
+    <div class="flex flex-wrap">
+        <div class="w-full md:w-2/3 md:col-start-2">
 
 
-            <div class="table-container">
-                <table class="table is-fullwidth">
+            <div class="overflow-x-auto">
+                <table class="w-full">
                     <thead>
                         <tr>
-                            <th class="is-size-7">Personas</th>
+                            <th class="text-sm">Personas</th>
                             <th> </th>
                             <th> </th>
                             <th> </th>
@@ -158,18 +154,18 @@
                         @if ($personas)
                             @foreach ($personas as $persona)
                                 <tr>
-                                    <td class="is-size-7">
+                                    <td class="text-sm">
                                         {{ $persona->apellido }}, {{ $persona->nombre }}
                                     </td>
-                                    <td class="is-size-7">
+                                    <td class="text-sm">
                                         {{ $persona->cargo }}
                                     </td>
-                                    <td class="is-size-7">
+                                    <td class="text-sm">
                                         @if ($persona->telefono)
                                             {{ $persona->telefono }}
                                         @endif
                                     </td>
-                                    <td class="is-size-7">
+                                    <td class="text-sm">
                                         @if ($persona->email)
                                             {{ $persona->email }}
                                         @endif
@@ -178,7 +174,7 @@
                             @endforeach
                         @else
                             <tr>
-                                <td class="is-size-7">
+                                <td class="text-sm">
                                     NO TIENE PERSONAS REGISTRADAS
                                 </td>
                             </tr>
@@ -195,6 +191,3 @@
 
 @endsection
 
-@section('javascripts')
-    @parent
-@endsection

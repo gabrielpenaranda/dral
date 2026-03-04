@@ -1,74 +1,49 @@
-{{-- PRODUCTO --}}
-
 @extends('dralf.layouts.base')
 
-@section('stylesheets')
-    @parent
-@endsection
-
-@include('dralf.layouts._nav')
+@section('title', 'Estado')
 
 @section('content')
-    <br>
-    <div class="container">
-        <div class="columns is-mobile">
-            <div class="column is-6 is-offset-3">
-                <h3 class="title is-4 has-text-centered">Estado</h3>
-            </div>
-            <div class="column is-3">
-                <a class="button is-primary" href="{{ route('estados.create') }}">Crear Estado</a>
-            </div>
+    <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">Estado</h2>
+            <a class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded shadow" href="{{ route('estados.create') }}">Crear</a>
         </div>
-        <div class="columns is-mobile">
-            <div class="column is-5 is-offset-4">
-                @if ($estados != NULL)
-                    <div class="table-container">
-                        <table class="table is-fullwidth">
-                            <thead>
-                                <th class="has-text-left">Nombre</th>
-                                <th class="has-text-centered">Acciones</th>
-                            </thead>
-                            <tbody>
-                                @foreach ($estados as $e)
-                                    <tr>
-                                        <td class="is-size-7 has-text-left">
-                                            {{ $e->nombre }}
-                                        </td>
-                                        <td>
-                                            @if (Auth::check())
-                                                <form action="{{ route('estados.destroy', ['estados' => $e->id]) }}" method='POST'>
-                                                    {{ csrf_field() }}
-                                                    {{ method_field('DELETE') }}
-                                                    <div class="buttons has-addons is-centered">
-                                                        <a class="button is-link is-small is-outlined" href="{{ route('estados.edit', ['estados' => $e->id]) }}" title="Editar">Editar</a>
-                                                        <button class="button is-danger is-small is-outlined confirmation" onclick="" title="Eliminar">Eliminar</button>
-                                                    </div>
-                                                </form>
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="container">
-                        <div class="columns is-mobile">
-                            <div class="column is-6 is-offset-2">
-                                {!! $estados->render() !!}
-                                <div class="is-centered">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @else
-                    <br>
-                    <h3 class="title is-2 has-text-centered">No se encontraron Estados</h3>
-                @endif
-            </div>
-        </div>
-    </div>
-@endsection
 
-@section('javascripts')
-    @parent
+        @if ($estados != NULL)
+            <div class="bg-white rounded-lg shadow overflow-hidden">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nombre</th>
+                            <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        @foreach ($estados as $e)
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $e->nombre }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-center">
+                                    <div class="flex justify-center gap-2">
+                                        <a class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm" href="{{ route('estados.edit', ['estados' => $e->id]) }}">Editar</a>
+                                        <form action="{{ route('estados.destroy', ['estados' => $e->id]) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm confirmation">Eliminar</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-4">
+                {!! $estados->render() !!}
+            </div>
+        @else
+            <div class="bg-white rounded-lg shadow p-8 text-center">
+                <p class="text-gray-500">No se encontraron registros</p>
+            </div>
+        @endif
+    </div>
 @endsection

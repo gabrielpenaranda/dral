@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Bitacora;
-use App\Correlativo;
-use App\DetalleEntrega;
-use App\DetalleFactura;
-use App\Entrega;
-use App\Factura;
+use App\Models\Bitacora;
+use App\Models\Correlativo;
+use App\Models\DetalleEntrega;
+use App\Models\DetalleFactura;
+use App\Models\Entrega;
+use App\Models\Factura;
 use Illuminate\Http\Request;
 
 class EntregaController extends Controller

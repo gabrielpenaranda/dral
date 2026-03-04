@@ -5,9 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Http\Requests\CreateDetalleFacturaRequest;
 use App\Http\Requests\UpdateDetalleFacturaRequest;
-use App\Factura;
-use App\DetalleFactura;
-use App\Lote;
+use App\Models\Factura;
+use App\Models\DetalleFactura;
+use App\Models\Lote;
 use Laracasts\Flash;
 
 class DetailFacturaController extends Controller

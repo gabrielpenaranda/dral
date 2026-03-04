@@ -2,9 +2,6 @@
 
 @extends('admin.index')
 
-@section('stylesheets')
-    @parent
-@endsection
 
 @section('content')
     <div class="container">
@@ -70,6 +67,3 @@
     </div>
 @endsection
 
-  @section('javascripts')
-      @parent
-  @endsection

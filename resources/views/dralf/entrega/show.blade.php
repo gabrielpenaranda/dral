@@ -2,27 +2,23 @@
 
 @extends('dralf.layouts.base')
 
-@section('stylesheets')
-    @parent
-@endsection
 
-@include('dralf.layouts._nav')
 
 @section('content')
     <div class="container">
-        <div class="row">
-            <div class="col-xs-offset-1 col-xs-8 text-center">
+        <div class="flex flex-wrap">
+            <div class="w-full md:w-2/3 md:col-start-2 text-center">
                 <h4>
                     {{ 'Facturas' }}
                 </h4>
             </div>
-            <div class="col-xs-2">
-                <a class="btn btn-danger" href="{{ route('entregas.menu') }}">Regresar</a>
+            <div class="w-full md:w-1/6">
+                <a class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded" href="{{ route('entregas.menu') }}">Regresar</a>
             </div>
             <br>
-            <div class="col-xs-offset-1 col-xs-10">
+            <div class="w-full md:w-5/6 md:col-start-2">
                 @if ($factura != NULL)
-                    <table class="table table-striped">
+                    <table class="w-full">
                         <thead>
                             <th class="text-left">Número Factura</th>
                             <th class="text-left">Cliente</th>
@@ -58,13 +54,7 @@
                                     </td>
                                     <td class="text-center">
                                         @if (Auth::check())
-                                            {{-- <form action="{{ route('facturas.destroy', ['factura' => $f->id]) }}" method='POST'>
-                                                {{ csrf_field() }}
-                                                {{ method_field('DELETE') }}
-                                                <button class="btn btn-danger" title="Eliminar"><span class="glyphicon glyphicon-trash" aria-hidden="true"></span></button> --}}
-                                                {{-- <a class="btn btn-success" href="{{ route('entregas.create', ['factura' => $f->id]) }}" title="Agregar entrega"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span></a> --}}
-                                                <a class="btn btn-warning" href="{{ route('entregas.show_delivery_detail', ['factura' => $f->id]) }}" title="Ver entregas"><span class="glyphicon glyphicon-eye-open" aria-hidden="true"></span></a>
-                                            {{-- </form> --}}
+                                                <a class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded" href="{{ route('entregas.show_delivery_detail', ['factura' => $f->id]) }}" title="Ver entregas">Ver</a>
                                         @endif
                                     </td>
                                 </tr>
@@ -72,8 +62,8 @@
                         </tbody>
                     </table>
                     <div class="container">
-                        <div class="row">
-                            <div class="col-xs-12">
+                        <div class="flex flex-wrap">
+                            <div class="w-full">
                                 {!! $factura->render() !!}
                             </div>
                         </div>
@@ -84,6 +74,3 @@
     </div>
 @endsection
 
-  @section('javascripts')
-      @parent
-  @endsection

@@ -2,9 +2,6 @@
 
 @extends('dralf.layouts.base')
 
-@section('stylesheets')
-    @parent
-@endsection
 
 @section('content')
 
@@ -12,31 +9,30 @@
 
 <div class="container">
 
-    <div class="columns is-mobile">
-        <div class="column is-3">
-            <figure class="image"  style="margin-left: auto; margin-right: auto;">
-        
+    <div class="flex flex-wrap">
+        <div class="w-full md:w-1/4">
+            <figure class="flex justify-center">
                 <img src="{{ asset('img/logo.png') }}" alt="">
             </figure>
-            <span class="title is-5">LABORATORIO DR. ALF C.A.</span>
+            <span class="text-lg font-semibold">LABORATORIO DR. ALF C.A.</span>
         </div>
     </div>
 
-    <div class="columns is-mobile">
-        <div class="column is-offset-8 is-4">
-            <span class="title is-6">NOTA DE ENTREGA Nº {{ $facturas->numero }}</span> <br>
-            <span class="title is-6">FECHA EMISIÓN {{ date('d/m/Y', strtotime($facturas->fecha)) }}</span>
+    <div class="flex flex-wrap">
+        <div class="w-full md:w-1/3 md:col-start-9">
+            <span class="text-base">NOTA DE ENTREGA Nº {{ $facturas->numero }}</span> <br>
+            <span class="text-base">FECHA EMISIÓN {{ date('d/m/Y', strtotime($facturas->fecha)) }}</span>
         </div>
     </div>
     <br>
-    <div class="columns is-mobile">
-        <div class="column is-12">
-            <span class="is-size-6 has-text-weight-bold">CLIENTE: &nbsp;</span>
-            <span class="is-size-6">{{ $facturas->terceros->razon_social }} </span> <br>
-            <span class="is-size-6 has-text-weight-bold">RIF: &nbsp;</span>
-            <span class="is-size-6">{{ $facturas->terceros->rif }} </span> <br>
-            <span class="is-size-6 has-text-weight-bold">DIRECCIÓN: &nbsp;</span>
-            <span class="is-size-6">{{ $facturas->terceros->direccion }} </span>
+    <div class="flex flex-wrap">
+        <div class="w-full">
+            <span class="text-base font-bold">CLIENTE: &nbsp;</span>
+            <span class="text-base">{{ $facturas->terceros->razon_social }} </span> <br>
+            <span class="text-base font-bold">RIF: &nbsp;</span>
+            <span class="text-base">{{ $facturas->terceros->rif }} </span> <br>
+            <span class="text-base font-bold">DIRECCIÓN: &nbsp;</span>
+            <span class="text-base">{{ $facturas->terceros->direccion }} </span>
         </div>
     </div>
 
@@ -45,18 +41,18 @@
     $acumulador = 0;
     @endphp
 
-    <div class="columns is-mobile">
-        <div class="column is-12">
-            <div class="table-container">
-                <table class="table is-fullwidth">
+    <div class="flex flex-wrap">
+        <div class="w-full">
+            <div class="overflow-x-auto">
+                <table class="w-full">
                     <thead>
                         <th>CÓDIGO</th>
                         <th>PRODUCTO</th>
                         <th>LOTE</th>
-                        <th class="has-text-centered">CANTIDAD</th>
-                        <th class="has-text-centered">UNIDAD</th>
-                        <th class="has-text-right">PRECIO</th>
-                        <th class="has-text-right">TOTAL</th>
+                        <th class="text-center">CANTIDAD</th>
+                        <th class="text-center">UNIDAD</th>
+                        <th class="text-right">PRECIO</th>
+                        <th class="text-right">TOTAL</th>
                     </thead>
                     <tbody>
                         @foreach($detallefacturas as $d)
@@ -70,20 +66,20 @@
                             <td>
                                 {{ $d->lotes->numero }}
                             </td>
-                            <td class="has-text-centered">
+                            <td class="text-center">
                                 {{ $d->cantidad }}
                             </td>
-                            <td class="has-text-centered">
+                            <td class="text-center">
                                 {{ $d->lotes->productos->unidadmedidas->abreviatura }}
                             </td>
-                            <td class="has-text-right">
+                            <td class="text-right">
                                 {{ number_format($d->precio, 2, ',', '.') }}
                             </td>
                             @php
                             $total = $d->cantidad * $d->precio;
                             $acumulador += $total;
                             @endphp
-                            <td class="has-text-right">
+                            <td class="text-right">
                                 {{ number_format($total, 2, ',', '.') }}
                             </td>
                         </tr>
@@ -98,10 +94,10 @@
         <br>
     @endfor --}}
     <br> <br> <br>
-    <div class="columns is-mobile">
-        <div class="column is-offset-7 is-5">
-            <span class="title is-6">TOTAL NOTA DE ENTREGA &nbsp; &nbsp;</span>
-            <span class="title is-6 has-text-right"> {{ number_format($acumulador, 2, ',', '.') }}</span>
+    <div class="flex flex-wrap">
+        <div class="w-full md:w-5/12 md:col-start-9">
+            <span class="text-base">TOTAL NOTA DE ENTREGA &nbsp; &nbsp;</span>
+            <span class="text-base text-right block"> {{ number_format($acumulador, 2, ',', '.') }}</span>
         </div>
     </div>
 
@@ -109,8 +105,5 @@
 
 @endsection
 
-@section('javascripts')
-    @parent
-@endsection
 
 

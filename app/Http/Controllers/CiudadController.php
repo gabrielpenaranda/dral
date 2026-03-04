@@ -5,9 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Http\Requests\CreateCiudadRequest;
 use App\Http\Requests\UpdateCiudadRequest;
-use App\Ciudad;
-use App\Estado;
-use App\Bitacora;
+use App\Models\Ciudad;
+use App\Models\Estado;
+use App\Models\Bitacora;
 
 class CiudadController extends Controller
 {

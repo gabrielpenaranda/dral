@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests\CreatePruebaRequest;
 use App\Http\Requests\UpdatePruebaRequest;
 use App\Prueba;
-use App\Lote;
+use App\Models\Lote;
 
 class PruebaController extends Controller
 {
